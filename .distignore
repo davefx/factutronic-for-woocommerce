@@ -1,0 +1,11 @@
+/.git
+/bin
+/tests
+/vendor
+/composer.json
+/composer.lock
+/phpunit.xml.dist
+/.gitignore
+/.distignore
+/CLAUDE.md
+/.phpunit.result.cache

@@ -1,0 +1,478 @@
+# Copyright (C) 2026 DaveFX
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Factutronic for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/factutronic-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T21:51:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: factutronic-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: factutronic-for-woocommerce.php
+msgid "Factutronic for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: factutronic-for-woocommerce.php
+msgid "https://factutronic.com/"
+msgstr ""
+
+#. Description of the plugin
+#: factutronic-for-woocommerce.php
+msgid "Issues your WooCommerce invoices through Factutronic: VERI*FACTU records sent to the AEAT, TicketBAI in Álava and Gipuzkoa, the PDF with its QR code, and rectificative invoices for refunds."
+msgstr ""
+
+#. Author of the plugin
+#: factutronic-for-woocommerce.php
+msgid "DaveFX"
+msgstr ""
+
+#. Author URI of the plugin
+#: factutronic-for-woocommerce.php
+msgid "https://davefx.com/"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:31
+msgid "Waiting for the tax agency"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:32
+msgid "Waiting for the signature"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:33
+msgid "Accepted by the AEAT"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:34
+msgid "Accepted by the AEAT with errors"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:35
+msgid "Received by the Hacienda"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:36
+msgid "Received by the Hacienda with warnings"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:37
+msgid "Rejected"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:38
+msgid "Cancelled"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:56
+msgid "Factutronic was not reachable; it is retried automatically."
+msgstr ""
+
+#: includes/Admin/OrderBox.php:58
+msgid "No invoice yet."
+msgstr ""
+
+#: includes/Admin/OrderBox.php:75
+msgid "PDF"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Admin/OrderBox.php:83
+#, php-format
+msgid "Refund without rectificative: %s"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:88
+msgid "Fix it and use the order action \"Issue Factutronic invoice\"."
+msgstr ""
+
+#: includes/Admin/OrderBox.php:97
+msgid "Issue Factutronic invoice"
+msgstr ""
+
+#: includes/Admin/OrderBox.php:99
+msgid "Refresh Factutronic invoice status"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:42
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:56
+msgid "Connection"
+msgstr ""
+
+#. translators: %s: link to factutronic.com
+#: includes/Admin/SettingsPage.php:60
+#, php-format
+msgid "You need a Factutronic account and an API key. %s"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:66
+msgid "API key"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:69
+msgid "Starts with ft_live_ (real invoices) or ft_test_ (tests)."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:72
+msgid "Issuer"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:76
+msgid "Save the API key to choose among your issuers, or type the NIF."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:79
+msgid "Invoice series"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:83
+msgid "Code of an ordinary series of the issuer."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:86
+msgid "Rectificative series"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:90
+msgid "For refunds."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:95
+#: includes/Documents.php:130
+msgid "Invoices"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:100
+msgid "Issue the invoice"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:105
+msgid "When the order is paid"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:106
+msgid "When the order is completed"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:107
+msgid "Only by hand, from the order"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:111
+msgid "Simplified invoices up to"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:116
+msgid "3,000 € (retail and the other activities of art. 4.1.b RD 1619/2012)"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:117
+msgid "400 € (any other activity)"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:119
+msgid "Customers without tax ID get a simplified invoice up to this total, tax included. Above it, the invoice needs their data."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:122
+msgid "Tax ID above the limit"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:126
+msgid "Ask for the tax ID at checkout when the order is over the limit."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:129
+msgid "Untaxed lines in Spain"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:134
+msgid "Do not invoice (the order is flagged)"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:135
+msgid "E1: exempt by art. 20 LIVA"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:136
+msgid "E6: exempt for other reasons"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:137
+msgid "N1: not subject (arts. 7 and 14 LIVA)"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:139
+msgid "Exports and intra-Community sales are recognised automatically."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:142
+msgid "Exemption reason"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:145
+msgid "It is printed on the invoice. For example: \"Exempt under art. 20.Uno.9 LIVA\"."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:148
+msgid "Refunds"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:153
+msgid "Issue the rectificative invoice"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:154
+msgid "Open a review in Factutronic and decide there"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Admin/SettingsPage.php:245
+#, php-format
+msgid "Factutronic did not answer: %s"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:256
+msgid "Status updates arrive every 15 minutes: Factutronic can only notify this shop instantly over HTTPS."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:268
+msgid "Authorization IZ860 declared: it is confirmed when the AEAT accepts the first invoice."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:271
+msgid "Factutronic needs your authorization to send your invoices to the AEAT (procedure IZ860):"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:277
+msgid "Open the AEAT website"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:281
+msgid "Valid until (optional)"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:282
+msgid "I have granted it"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:312
+msgid "Factutronic is not issuing invoices yet."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:314
+msgid "Set it up"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:322
+msgid "The AEAT says Factutronic has no authorization to send your invoices: they are held until you grant it."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:323
+msgid "Your authorization for Factutronic at the AEAT is about to expire."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:324
+msgid "See how to fix it"
+msgstr ""
+
+#: includes/Checkout.php:30
+msgid "Tax ID (NIF)"
+msgstr ""
+
+#: includes/Checkout.php:39
+msgid "Only if you need a full invoice."
+msgstr ""
+
+#. translators: %s: amount
+#: includes/Checkout.php:71
+#, php-format
+msgid "Orders over %s need your tax ID (NIF) for the invoice."
+msgstr ""
+
+#: includes/Checkout.php:79
+msgid "The tax ID (NIF) is not valid."
+msgstr ""
+
+#: includes/CustomerInvoiceEmail.php:23
+msgid "Factutronic invoice"
+msgstr ""
+
+#: includes/CustomerInvoiceEmail.php:24
+msgid "Sends the customer the PDF of the invoice (or rectificative invoice) as soon as it is ready."
+msgstr ""
+
+#: includes/CustomerInvoiceEmail.php:37
+msgid "Invoice {invoice_number} for your order {order_number}"
+msgstr ""
+
+#: includes/CustomerInvoiceEmail.php:41
+msgid "Your invoice"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/CustomerInvoiceEmail.php:63
+#, php-format
+msgid "Factutronic: the invoice email was not sent. %s"
+msgstr ""
+
+#: includes/Documents.php:60
+msgid "You cannot see this invoice."
+msgstr ""
+
+#: includes/Documents.php:64
+msgid "The invoice is not available yet."
+msgstr ""
+
+#: includes/Documents.php:102
+msgid "Invoice not found."
+msgstr ""
+
+#. translators: %s: invoice number
+#: includes/Documents.php:118
+#, php-format
+msgid "Invoice %s"
+msgstr ""
+
+#: includes/InvoiceBuilder.php:36
+msgid "The order has no lines to invoice."
+msgstr ""
+
+#. translators: %s: order number
+#: includes/InvoiceBuilder.php:42
+#, php-format
+msgid "Order %s"
+msgstr ""
+
+#. translators: %s: shipping method
+#: includes/InvoiceBuilder.php:123
+#, php-format
+msgid "Shipping: %s"
+msgstr ""
+
+#. translators: %s: line description
+#: includes/InvoiceBuilder.php:164
+#, php-format
+msgid "\"%s\" carries a foreign VAT rate (OSS sales). Factutronic does not issue OSS invoices yet."
+msgstr ""
+
+#. translators: %s: line description
+#: includes/InvoiceBuilder.php:182
+#, php-format
+msgid "\"%s\" has several tax rates that are not VAT plus its equivalence surcharge."
+msgstr ""
+
+#: includes/InvoiceBuilder.php:195
+msgid "Not subject to Spanish VAT: place of supply rules (arts. 69 and 70 LIVA)"
+msgstr ""
+
+#: includes/InvoiceBuilder.php:201
+msgid "Exempt export (art. 21 LIVA)"
+msgstr ""
+
+#: includes/InvoiceBuilder.php:207
+msgid "Exempt intra-Community supply (art. 25 LIVA)"
+msgstr ""
+
+#. translators: %s: line description
+#: includes/InvoiceBuilder.php:216
+#, php-format
+msgid "\"%s\" has no tax. Set the exemption for untaxed lines in WooCommerce > Settings > Factutronic."
+msgstr ""
+
+#. translators: %s: invoice number
+#: includes/Orders.php:102
+#, php-format
+msgid "Factutronic: invoice %s issued."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Orders.php:112
+#, php-format
+msgid "Factutronic: the invoice could not be issued. %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Orders.php:131
+#, php-format
+msgid "Factutronic is not reachable; it will be retried automatically. %s"
+msgstr ""
+
+#. translators: 1: invoice number, 2: error
+#: includes/Orders.php:192
+#, php-format
+msgid "Factutronic: invoice %1$s was rejected. %2$s"
+msgstr ""
+
+#: includes/Orders.php:239
+msgid "Factutronic: this order already has an invoice, which stays valid. If the money is returned, make a refund: it issues the rectificative invoice."
+msgstr ""
+
+#: includes/Refunds.php:50
+msgid "There is no rectificative series in the settings."
+msgstr ""
+
+#. translators: %s: order number
+#: includes/Refunds.php:59
+#, php-format
+msgid "Refund of order %s"
+msgstr ""
+
+#. translators: 1: rectificative invoice number, 2: original invoice number
+#: includes/Refunds.php:82
+#, php-format
+msgid "Factutronic: rectificative invoice %1$s issued for invoice %2$s."
+msgstr ""
+
+#. translators: %s: refund reason
+#: includes/Refunds.php:131
+#, php-format
+msgid "Refund: %s"
+msgstr ""
+
+#: includes/Refunds.php:132
+msgid "Refund"
+msgstr ""
+
+#. translators: %s: invoice number
+#: includes/Refunds.php:164
+#, php-format
+msgid "Factutronic: the refund needs a rectificative of invoice %s. A review is open in Factutronic to issue it."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Refunds.php:173
+#, php-format
+msgid "Factutronic: the rectificative invoice could not be issued. %s"
+msgstr ""
+
+#. translators: %s: customer first name
+#: templates/emails/factutronic-customer-invoice.php:19
+#: templates/emails/plain/factutronic-customer-invoice.php:18
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#. translators: 1: invoice number, 2: order number
+#: templates/emails/factutronic-customer-invoice.php:24
+#: templates/emails/plain/factutronic-customer-invoice.php:21
+#, php-format
+msgid "Attached is the rectificative invoice %1$s for the refund of your order %2$s."
+msgstr ""
+
+#. translators: 1: invoice number, 2: order number
+#: templates/emails/factutronic-customer-invoice.php:27
+#: templates/emails/plain/factutronic-customer-invoice.php:24
+#, php-format
+msgid "Attached is invoice %1$s for your order %2$s."
+msgstr ""
