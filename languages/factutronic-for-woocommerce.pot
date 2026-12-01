@@ -476,3 +476,7 @@ msgstr ""
 #, php-format
 msgid "Attached is invoice %1$s for your order %2$s."
 msgstr ""
+
+#: includes/Admin/MorePlugins.php
+msgid "Hide"
+msgstr ""

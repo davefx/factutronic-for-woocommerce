@@ -161,6 +161,7 @@ final class SettingsPage {
 	public static function output(): void {
 		self::status_box();
 		\WC_Admin_Settings::output_fields( self::fields() );
+		MorePlugins::render( MorePlugins::is_open(), self::url() );
 	}
 
 	public static function save(): void {

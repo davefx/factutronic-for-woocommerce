@@ -45,6 +45,8 @@ Factutronic sends the billing records to the Spanish Tax Agency (AEAT) or, in Á
 * Terms of service: https://factutronic.com/condiciones
 * Privacy policy: https://factutronic.com/privacidad
 
+The "More plugins" link at the bottom of this plugin's settings (WooCommerce > Settings > Factutronic) downloads the list of the author's other plugins from davefx.com (https://davefx.com/plugins.json) when an administrator opens it, at most once a week, with a neutral user agent. Nothing about the site or its users is sent; as with any web request, davefx.com's server receives the IP address of the server making it. Until the link is opened, no request is made. Privacy policy: https://davefx.com/en/privacy-policy/
+
 == Installation ==
 
 1. Install and activate the plugin. WooCommerce is required.
