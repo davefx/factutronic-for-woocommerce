@@ -3,8 +3,8 @@ use Factutronic\WooCommerce\Admin\MorePlugins;
 use Factutronic\WooCommerce\Admin\SettingsPage;
 
 /**
- * The author's other plugins (DFX Plugin Showcase): a discreet link at the end of the settings tab, and nothing is
- * downloaded until an administrator opens it.
+ * The author's other plugins (DFX Plugin Showcase): a discreet link at the end of the settings tab. The list comes
+ * from the bundled catalog.json: nothing is ever downloaded, not even when an administrator opens it.
  */
 class MorePluginsTest extends FFW_TestCase {
 
@@ -13,11 +13,11 @@ class MorePluginsTest extends FFW_TestCase {
 	public function set_up(): void {
 		parent::set_up();
 		$this->requests = 0;
-		// The fake Factutronic answers its own host; anything else (davefx.com) is counted and fails.
+		// The fake Factutronic answers its own host; any other request is counted and fails.
 		add_filter(
 			'pre_http_request',
 			function ( $pre, $args, $url ) {
-				if ( str_contains( (string) $url, 'davefx.com' ) ) {
+				if ( ! str_contains( (string) $url, 'factutronic' ) ) {
 					++$this->requests;
 					return new WP_Error( 'offline', 'No network in tests.' );
 				}
@@ -51,6 +51,12 @@ class MorePluginsTest extends FFW_TestCase {
 		$this->assertStringContainsString( 'dfx-showcase', $html );
 		$this->assertStringNotContainsString( 'Factutronic for WooCommerce', $html );
 		$this->assertStringNotContainsString( 'more-plugins=1', $html, 'The hide link drops the switch.' );
+		$this->assertStringContainsString( 'LeanRoles', $html, 'Listed from the bundled catalog.' );
+		$this->assertSame( 0, $this->requests, 'Open, nothing is downloaded either.' );
+	}
+
+	public function test_the_bundled_catalog_is_shipped(): void {
+		$this->assertFileExists( dirname( __DIR__, 2 ) . '/libraries/dfx-plugin-showcase/catalog.json' );
 	}
 
 	public function test_the_settings_tab_ends_with_the_link(): void {

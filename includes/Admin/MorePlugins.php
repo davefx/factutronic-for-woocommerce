@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * A discreet link at the end of WooCommerce > Settings > Factutronic. Clicking it lists the author's other plugins
- * (DFX Plugin Showcase) on the same page, with a link to hide them. Nothing is downloaded until an administrator
- * opens it.
+ * (DFX Plugin Showcase) on the same page, with a link to hide them, from the catalog bundled with the library: nothing
+ * is downloaded.
  */
 final class MorePlugins {
 
