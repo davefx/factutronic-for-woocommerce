@@ -1,4 +1,5 @@
 <?php
+use Factutronic\WooCommerce\Admin\OrderBox;
 use Factutronic\WooCommerce\Orders;
 use Factutronic\WooCommerce\Refunds;
 
@@ -102,5 +103,51 @@ class RefundsTest extends FFW_TestCase {
 		Refunds::process( $refund->get_id() );
 		$this->assertSame( '22222222-2222-4222-8222-222222222222', wc_get_order( $refund->get_id() )->get_meta( '_factutronic_invoice' )['id'] );
 		$this->assertFalse( Orders::pdf_ready( array() ) );
+	}
+
+	public function test_a_failed_rectification_is_retried_from_the_order(): void {
+		update_option( 'factutronic_rectificative_series', '' );
+		$order  = $this->invoiced( $this->simple_order() );
+		$refund = $this->refund_items( $order, 12.10, array() );
+		$this->assertSame( 'error', wc_get_order( $refund->get_id() )->get_meta( '_factutronic_state' ) );
+
+		// The invoice is issued, so the order offers only the refresh; the box says it also retries the refund.
+		$order = wc_get_order( $order->get_id() );
+		$this->assertSame( array( 'factutronic_refresh' ), array_keys( OrderBox::actions( array(), $order ) ) );
+		ob_start();
+		OrderBox::render( $order );
+		$this->assertStringContainsString( 'Refresh Factutronic invoice status', ob_get_clean() );
+
+		// The shop fixes the settings and refreshes: the order's invoice is read and the rectificative issued.
+		update_option( 'factutronic_rectificative_series', 'web-r' );
+		$this->api->respond( 'GET /v1/invoices/11111111-1111-4111-8111-111111111111', 200, FakeFactutronic::invoice() );
+		$this->api->respond( 'POST /v1/invoices/11111111-1111-4111-8111-111111111111/rectify', 201, FakeFactutronic::invoice( array( 'id' => '22222222-2222-4222-8222-222222222222', 'num_serie' => 'R2026-0001' ) ) );
+		OrderBox::refresh( $order );
+		$refund = wc_get_order( $refund->get_id() );
+		$this->assertSame( 'issued', $refund->get_meta( '_factutronic_state' ) );
+		$this->assertSame( '', (string) $refund->get_meta( '_factutronic_error' ) );
+		$this->assertSame( 'R2026-0001', $refund->get_meta( '_factutronic_invoice' )['num_serie'] );
+		$this->assertSame( Refunds::idempotency_key( $refund ), $this->api->last( 'POST /v1/invoices/11111111-1111-4111-8111-111111111111/rectify' )['headers']['Idempotency-Key'] );
+
+		// Refreshing again only reads both invoices.
+		$this->api->respond( 'GET /v1/invoices/11111111-1111-4111-8111-111111111111', 200, FakeFactutronic::invoice() );
+		$this->api->respond( 'GET /v1/invoices/22222222-2222-4222-8222-222222222222', 200, FakeFactutronic::invoice( array( 'id' => '22222222-2222-4222-8222-222222222222', 'num_serie' => 'R2026-0001' ) ) );
+		OrderBox::refresh( wc_get_order( $order->get_id() ) );
+		$this->assertSame( 1, $this->api->count( 'POST /v1/invoices/11111111-1111-4111-8111-111111111111/rectify' ) );
+	}
+
+	public function test_refresh_leaves_scheduled_retries_and_reviews_alone(): void {
+		$order = $this->invoiced( $this->simple_order() );
+		$this->api->respond( 'POST /v1/invoices/11111111-1111-4111-8111-111111111111/rectify', 0 );
+		$pending = $this->refund_items( $order, 12.10, array() );
+		$this->assertSame( 'pending', wc_get_order( $pending->get_id() )->get_meta( '_factutronic_state' ) );
+		update_option( 'factutronic_refunds', 'review' );
+		$this->api->respond( 'POST /v1/reviews', 201, array( 'id' => '33333333-3333-4333-8333-333333333333', 'object' => 'review', 'status' => 'open' ) );
+		$this->refund_items( wc_get_order( $order->get_id() ), 5, array() );
+
+		$this->api->respond( 'GET /v1/invoices/11111111-1111-4111-8111-111111111111', 200, FakeFactutronic::invoice() );
+		OrderBox::refresh( wc_get_order( $order->get_id() ) );
+		$this->assertSame( 1, $this->api->count( 'POST /v1/invoices/11111111-1111-4111-8111-111111111111/rectify' ) );
+		$this->assertSame( 1, $this->api->count( 'POST /v1/reviews' ) );
 	}
 }

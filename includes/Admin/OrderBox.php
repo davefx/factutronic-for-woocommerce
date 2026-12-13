@@ -9,6 +9,7 @@ namespace Factutronic\WooCommerce\Admin;
 
 use Factutronic\WooCommerce\Documents;
 use Factutronic\WooCommerce\Orders;
+use Factutronic\WooCommerce\Refunds;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -76,12 +77,17 @@ final class OrderBox {
 			}
 			echo '</p>';
 		}
+		$failed = false;
 		foreach ( $order->get_refunds() as $refund ) {
 			$refund_error = (string) $refund->get_meta( '_factutronic_error' );
 			if ( 'error' === $refund->get_meta( '_factutronic_state' ) && '' !== $refund_error ) {
 				/* translators: %s: error message */
 				echo '<p style="color:#b32d2e">' . esc_html( sprintf( __( 'Refund without rectificative: %s', 'factutronic-for-woocommerce' ), $refund_error ) ) . '</p>';
+				$failed = true;
 			}
+		}
+		if ( $failed && 'issued' === $state ) {
+			echo '<p>' . esc_html__( 'Fix it and use the order action "Refresh Factutronic invoice status": it also retries the rectificative.', 'factutronic-for-woocommerce' ) . '</p>';
 		}
 		if ( 'error' === $state && '' !== $error ) {
 			echo '<p style="color:#b32d2e">' . esc_html( $error ) . '</p>';
@@ -105,15 +111,24 @@ final class OrderBox {
 		Orders::issue( $order->get_id() );
 		foreach ( $order->get_refunds() as $refund ) {
 			if ( 'issued' !== $refund->get_meta( '_factutronic_state' ) && ! $refund->get_meta( '_factutronic_review' ) ) {
-				\Factutronic\WooCommerce\Refunds::process( $refund->get_id() );
+				Refunds::process( $refund->get_id() );
 			}
 		}
 	}
 
+	/**
+	 * Reads the status of the order's invoice and its rectificatives, and tries again the refunds whose
+	 * rectificative failed (or was never tried). Refunds with a retry scheduled or a review open are left alone.
+	 */
 	public static function refresh( \WC_Order $order ): void {
 		Orders::refresh( $order->get_id() );
 		foreach ( $order->get_refunds() as $refund ) {
-			Orders::refresh( $refund->get_id() );
+			$state = (string) $refund->get_meta( '_factutronic_state' );
+			if ( in_array( $state, array( '', 'error' ), true ) && ! $refund->get_meta( '_factutronic_review' ) ) {
+				Refunds::process( $refund->get_id() );
+			} else {
+				Orders::refresh( $refund->get_id() );
+			}
 		}
 	}
 }
