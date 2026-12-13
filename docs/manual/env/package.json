@@ -1,0 +1,8 @@
+{
+	"name": "factutronic-for-woocommerce-manual",
+	"private": true,
+	"description": "Screenshots of the user manual (docs/manual/README.md).",
+	"devDependencies": {
+		"@playwright/test": "1.62.0"
+	}
+}

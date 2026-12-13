@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.3",
+	"port": 8957,
+	"plugins": [],
+	"mappings": {
+		"wp-content/plugins/woocommerce": "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip",
+		"wp-content/plugins/factutronic-for-woocommerce": "../../.."
+	},
+	"config": {
+		"WP_ENVIRONMENT_TYPE": "local",
+		"WP_DEBUG": false,
+		"WP_MEMORY_LIMIT": "256M"
+	},
+	"testsEnvironment": false
+}

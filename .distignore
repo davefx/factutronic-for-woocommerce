@@ -9,3 +9,5 @@
 /.distignore
 /CLAUDE.md
 /.phpunit.result.cache
+/docs
+/factutronic-for-woocommerce.zip
