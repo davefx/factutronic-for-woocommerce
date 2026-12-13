@@ -4,7 +4,7 @@ Tags: verifactu, ticketbai, invoices, facturas, aeat
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,13 @@ Exports outside the EU and sales to EU businesses with a VAT number are recognis
 An issued invoice stays valid. To return money, make a refund in WooCommerce: it issues the rectificative invoice.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: "I have granted it" (IZ860 authorization) in the settings saved the settings instead of declaring the authorization.
+* Fix: a refund whose rectificative invoice failed can be retried from the order, with the action "Refresh Factutronic invoice status".
+* Fix: the tax ID appeared twice in the order's billing column.
+* The settings show the issuer's territory by name ("Common territory"), not by its code.
+* The limit for simplified invoices cites the right article (4.2 of RD 1619/2012), and the FAQ explains why 3,000 € is the default.
 
 = 1.0.0 =
 * First version.

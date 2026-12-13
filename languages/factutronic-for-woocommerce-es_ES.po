@@ -2,19 +2,19 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Factutronic for WooCommerce 1.0.0\n"
+"Project-Id-Version: Factutronic for WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/factutronic-for-woocommerce\n"
+"POT-Creation-Date: 2026-12-13T06:38:24+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
 "Language: es_ES\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T21:51:51+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: factutronic-for-woocommerce\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: factutronic-for-woocommerce.php
@@ -41,250 +41,289 @@ msgstr "DaveFX"
 msgid "https://davefx.com/"
 msgstr "https://davefx.com/"
 
-#: includes/Admin/OrderBox.php:31
+#: includes/Admin/MorePlugins.php:39
+msgid "Hide"
+msgstr "Ocultar"
+
+#: includes/Admin/OrderBox.php:32
 msgid "Waiting for the tax agency"
 msgstr "Pendiente de la Administración tributaria"
 
-#: includes/Admin/OrderBox.php:32
+#: includes/Admin/OrderBox.php:33
 msgid "Waiting for the signature"
 msgstr "Pendiente de firma"
 
-#: includes/Admin/OrderBox.php:33
+#: includes/Admin/OrderBox.php:34
 msgid "Accepted by the AEAT"
 msgstr "Aceptada por la AEAT"
 
-#: includes/Admin/OrderBox.php:34
+#: includes/Admin/OrderBox.php:35
 msgid "Accepted by the AEAT with errors"
 msgstr "Aceptada por la AEAT con errores"
 
-#: includes/Admin/OrderBox.php:35
+#: includes/Admin/OrderBox.php:36
 msgid "Received by the Hacienda"
 msgstr "Recibida por la Hacienda foral"
 
-#: includes/Admin/OrderBox.php:36
+#: includes/Admin/OrderBox.php:37
 msgid "Received by the Hacienda with warnings"
 msgstr "Recibida por la Hacienda foral con avisos"
 
-#: includes/Admin/OrderBox.php:37
+#: includes/Admin/OrderBox.php:38
 msgid "Rejected"
 msgstr "Rechazada"
 
-#: includes/Admin/OrderBox.php:38
+#: includes/Admin/OrderBox.php:39
 msgid "Cancelled"
 msgstr "Anulada"
 
-#: includes/Admin/OrderBox.php:56
+#: includes/Admin/OrderBox.php:57
 msgid "Factutronic was not reachable; it is retried automatically."
 msgstr "No se pudo contactar con Factutronic; se reintenta automáticamente."
 
-#: includes/Admin/OrderBox.php:58
+#: includes/Admin/OrderBox.php:59
 msgid "No invoice yet."
 msgstr "Todavía sin factura."
 
-#: includes/Admin/OrderBox.php:75
+#: includes/Admin/OrderBox.php:76
 msgid "PDF"
 msgstr "PDF"
 
 #. translators: %s: error message
-#: includes/Admin/OrderBox.php:83
+#: includes/Admin/OrderBox.php:85
 #, php-format
 msgid "Refund without rectificative: %s"
 msgstr "Reembolso sin rectificativa: %s"
 
-#: includes/Admin/OrderBox.php:88
+#: includes/Admin/OrderBox.php:90
+msgid "Fix it and use the order action \"Refresh Factutronic invoice status\": it also retries the rectificative."
+msgstr "Corrígelo y usa la acción del pedido «Actualizar el estado de la factura en Factutronic»: también vuelve a intentar la rectificativa."
+
+#: includes/Admin/OrderBox.php:94
 msgid "Fix it and use the order action \"Issue Factutronic invoice\"."
 msgstr "Corrígelo y usa la acción del pedido «Emitir factura con Factutronic»."
 
-#: includes/Admin/OrderBox.php:97
+#: includes/Admin/OrderBox.php:103
 msgid "Issue Factutronic invoice"
 msgstr "Emitir factura con Factutronic"
 
-#: includes/Admin/OrderBox.php:99
+#: includes/Admin/OrderBox.php:105
 msgid "Refresh Factutronic invoice status"
 msgstr "Actualizar el estado de la factura en Factutronic"
 
-#: includes/Admin/SettingsPage.php:42
+#: includes/Admin/SettingsPage.php:46
 msgid "Settings"
 msgstr "Ajustes"
 
+#: includes/Admin/SettingsPage.php:53
+msgid "Common territory"
+msgstr "Territorio común"
+
+#: includes/Admin/SettingsPage.php:54
+msgid "Canary Islands"
+msgstr "Canarias"
+
+#: includes/Admin/SettingsPage.php:55
+msgid "Ceuta"
+msgstr "Ceuta"
+
 #: includes/Admin/SettingsPage.php:56
+msgid "Melilla"
+msgstr "Melilla"
+
+#: includes/Admin/SettingsPage.php:57
+msgid "Álava"
+msgstr "Álava"
+
+#: includes/Admin/SettingsPage.php:58
+msgid "Bizkaia"
+msgstr "Bizkaia"
+
+#: includes/Admin/SettingsPage.php:59
+msgid "Gipuzkoa"
+msgstr "Gipuzkoa"
+
+#: includes/Admin/SettingsPage.php:60
+msgid "Navarre"
+msgstr "Navarra"
+
+#: includes/Admin/SettingsPage.php:75
 msgid "Connection"
 msgstr "Conexión"
 
 #. translators: %s: link to factutronic.com
-#: includes/Admin/SettingsPage.php:60
+#: includes/Admin/SettingsPage.php:79
 #, php-format
 msgid "You need a Factutronic account and an API key. %s"
 msgstr "Necesitas una cuenta de Factutronic y una clave de API. %s"
 
-#: includes/Admin/SettingsPage.php:66
+#: includes/Admin/SettingsPage.php:85
 msgid "API key"
 msgstr "Clave de API"
 
-#: includes/Admin/SettingsPage.php:69
+#: includes/Admin/SettingsPage.php:88
 msgid "Starts with ft_live_ (real invoices) or ft_test_ (tests)."
 msgstr "Empieza por ft_live_ (facturas reales) o ft_test_ (pruebas)."
 
-#: includes/Admin/SettingsPage.php:72
+#: includes/Admin/SettingsPage.php:91
 msgid "Issuer"
 msgstr "Emisor"
 
-#: includes/Admin/SettingsPage.php:76
+#: includes/Admin/SettingsPage.php:95
 msgid "Save the API key to choose among your issuers, or type the NIF."
 msgstr "Guarda la clave de API para elegir entre tus emisores, o escribe el NIF."
 
-#: includes/Admin/SettingsPage.php:79
+#: includes/Admin/SettingsPage.php:98
 msgid "Invoice series"
 msgstr "Serie de facturas"
 
-#: includes/Admin/SettingsPage.php:83
+#: includes/Admin/SettingsPage.php:102
 msgid "Code of an ordinary series of the issuer."
 msgstr "Código de una serie ordinaria del emisor."
 
-#: includes/Admin/SettingsPage.php:86
+#: includes/Admin/SettingsPage.php:105
 msgid "Rectificative series"
 msgstr "Serie rectificativa"
 
-#: includes/Admin/SettingsPage.php:90
+#: includes/Admin/SettingsPage.php:109
 msgid "For refunds."
 msgstr "Para los reembolsos."
 
-#: includes/Admin/SettingsPage.php:95
-#: includes/Documents.php:130
+#: includes/Admin/SettingsPage.php:114 includes/Documents.php:130
 msgid "Invoices"
 msgstr "Facturas"
 
-#: includes/Admin/SettingsPage.php:100
+#: includes/Admin/SettingsPage.php:119
 msgid "Issue the invoice"
 msgstr "Emitir la factura"
 
-#: includes/Admin/SettingsPage.php:105
+#: includes/Admin/SettingsPage.php:124
 msgid "When the order is paid"
 msgstr "Al pagarse el pedido"
 
-#: includes/Admin/SettingsPage.php:106
+#: includes/Admin/SettingsPage.php:125
 msgid "When the order is completed"
 msgstr "Al completarse el pedido"
 
-#: includes/Admin/SettingsPage.php:107
+#: includes/Admin/SettingsPage.php:126
 msgid "Only by hand, from the order"
 msgstr "Solo a mano, desde el pedido"
 
-#: includes/Admin/SettingsPage.php:111
+#: includes/Admin/SettingsPage.php:130
 msgid "Simplified invoices up to"
 msgstr "Facturas simplificadas hasta"
 
-#: includes/Admin/SettingsPage.php:116
-msgid "3,000 € (retail and the other activities of art. 4.1.b RD 1619/2012)"
-msgstr "3.000 € (venta al por menor y demás actividades del art. 4.1.b del RD 1619/2012)"
+#: includes/Admin/SettingsPage.php:135
+msgid "3,000 € (retail and the other activities of art. 4.2 RD 1619/2012)"
+msgstr "3.000 € (venta al por menor y demás actividades del art. 4.2 del RD 1619/2012)"
 
-#: includes/Admin/SettingsPage.php:117
+#: includes/Admin/SettingsPage.php:136
 msgid "400 € (any other activity)"
 msgstr "400 € (cualquier otra actividad)"
 
-#: includes/Admin/SettingsPage.php:119
+#: includes/Admin/SettingsPage.php:138
 msgid "Customers without tax ID get a simplified invoice up to this total, tax included. Above it, the invoice needs their data."
 msgstr "Los clientes sin NIF reciben una factura simplificada hasta este total, impuestos incluidos. Por encima, la factura necesita sus datos."
 
-#: includes/Admin/SettingsPage.php:122
+#: includes/Admin/SettingsPage.php:141
 msgid "Tax ID above the limit"
 msgstr "NIF por encima del límite"
 
-#: includes/Admin/SettingsPage.php:126
+#: includes/Admin/SettingsPage.php:145
 msgid "Ask for the tax ID at checkout when the order is over the limit."
 msgstr "Pedir el NIF al pagar cuando el pedido supera el límite."
 
-#: includes/Admin/SettingsPage.php:129
+#: includes/Admin/SettingsPage.php:148
 msgid "Untaxed lines in Spain"
 msgstr "Líneas sin impuesto en España"
 
-#: includes/Admin/SettingsPage.php:134
+#: includes/Admin/SettingsPage.php:153
 msgid "Do not invoice (the order is flagged)"
 msgstr "No facturar (el pedido queda marcado)"
 
-#: includes/Admin/SettingsPage.php:135
+#: includes/Admin/SettingsPage.php:154
 msgid "E1: exempt by art. 20 LIVA"
 msgstr "E1: exenta por el art. 20 LIVA"
 
-#: includes/Admin/SettingsPage.php:136
+#: includes/Admin/SettingsPage.php:155
 msgid "E6: exempt for other reasons"
 msgstr "E6: exenta por otras causas"
 
-#: includes/Admin/SettingsPage.php:137
+#: includes/Admin/SettingsPage.php:156
 msgid "N1: not subject (arts. 7 and 14 LIVA)"
 msgstr "N1: no sujeta (arts. 7 y 14 LIVA)"
 
-#: includes/Admin/SettingsPage.php:139
+#: includes/Admin/SettingsPage.php:158
 msgid "Exports and intra-Community sales are recognised automatically."
 msgstr "Las exportaciones y las ventas intracomunitarias se reconocen solas."
 
-#: includes/Admin/SettingsPage.php:142
+#: includes/Admin/SettingsPage.php:161
 msgid "Exemption reason"
 msgstr "Motivo de la exención"
 
-#: includes/Admin/SettingsPage.php:145
+#: includes/Admin/SettingsPage.php:164
 msgid "It is printed on the invoice. For example: \"Exempt under art. 20.Uno.9 LIVA\"."
 msgstr "Figura en la factura. Por ejemplo: «Exenta por el art. 20.Uno.9 LIVA»."
 
-#: includes/Admin/SettingsPage.php:148
+#: includes/Admin/SettingsPage.php:167
 msgid "Refunds"
 msgstr "Reembolsos"
 
-#: includes/Admin/SettingsPage.php:153
+#: includes/Admin/SettingsPage.php:172
 msgid "Issue the rectificative invoice"
 msgstr "Emitir la factura rectificativa"
 
-#: includes/Admin/SettingsPage.php:154
+#: includes/Admin/SettingsPage.php:173
 msgid "Open a review in Factutronic and decide there"
 msgstr "Abrir una evaluación en Factutronic y decidir allí"
 
 #. translators: %s: error message
-#: includes/Admin/SettingsPage.php:245
+#: includes/Admin/SettingsPage.php:265
 #, php-format
 msgid "Factutronic did not answer: %s"
 msgstr "Factutronic no ha respondido: %s"
 
-#: includes/Admin/SettingsPage.php:256
+#: includes/Admin/SettingsPage.php:276
 msgid "Status updates arrive every 15 minutes: Factutronic can only notify this shop instantly over HTTPS."
 msgstr "Los cambios de estado llegan cada 15 minutos: Factutronic solo puede avisar a la tienda al instante si usa HTTPS."
 
-#: includes/Admin/SettingsPage.php:268
+#: includes/Admin/SettingsPage.php:288
 msgid "Authorization IZ860 declared: it is confirmed when the AEAT accepts the first invoice."
 msgstr "Apoderamiento IZ860 declarado: se confirma cuando la AEAT acepte la primera factura."
 
-#: includes/Admin/SettingsPage.php:271
+#: includes/Admin/SettingsPage.php:291
 msgid "Factutronic needs your authorization to send your invoices to the AEAT (procedure IZ860):"
 msgstr "Factutronic necesita tu apoderamiento para remitir tus facturas a la AEAT (trámite IZ860):"
 
-#: includes/Admin/SettingsPage.php:277
+#: includes/Admin/SettingsPage.php:297
 msgid "Open the AEAT website"
 msgstr "Abrir la Sede de la AEAT"
 
-#: includes/Admin/SettingsPage.php:281
+#: includes/Admin/SettingsPage.php:302
 msgid "Valid until (optional)"
 msgstr "Válido hasta (opcional)"
 
-#: includes/Admin/SettingsPage.php:282
+#: includes/Admin/SettingsPage.php:303
 msgid "I have granted it"
 msgstr "Ya lo he otorgado"
 
-#: includes/Admin/SettingsPage.php:312
+#: includes/Admin/SettingsPage.php:341
 msgid "Factutronic is not issuing invoices yet."
 msgstr "Factutronic todavía no está emitiendo facturas."
 
-#: includes/Admin/SettingsPage.php:314
+#: includes/Admin/SettingsPage.php:343
 msgid "Set it up"
 msgstr "Configurarlo"
 
-#: includes/Admin/SettingsPage.php:322
+#: includes/Admin/SettingsPage.php:351
 msgid "The AEAT says Factutronic has no authorization to send your invoices: they are held until you grant it."
 msgstr "La AEAT indica que Factutronic no tiene tu apoderamiento: las facturas quedan retenidas hasta que lo otorgues."
 
-#: includes/Admin/SettingsPage.php:323
+#: includes/Admin/SettingsPage.php:352
 msgid "Your authorization for Factutronic at the AEAT is about to expire."
 msgstr "Tu apoderamiento a Factutronic en la AEAT está a punto de caducar."
 
-#: includes/Admin/SettingsPage.php:324
+#: includes/Admin/SettingsPage.php:353
 msgid "See how to fix it"
 msgstr "Ver cómo resolverlo"
 
@@ -478,7 +517,3 @@ msgstr "Te adjuntamos la factura rectificativa %1$s del reembolso de tu pedido %
 #, php-format
 msgid "Attached is invoice %1$s for your order %2$s."
 msgstr "Te adjuntamos la factura %1$s de tu pedido %2$s."
-
-#: includes/Admin/MorePlugins.php
-msgid "Hide"
-msgstr "Ocultar"
