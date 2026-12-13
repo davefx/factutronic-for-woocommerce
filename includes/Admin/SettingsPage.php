@@ -29,10 +29,14 @@ final class SettingsPage {
 		add_filter( 'woocommerce_settings_tabs_array', array( self::class, 'tab' ), 60 );
 		add_action( 'woocommerce_settings_' . self::ID, array( self::class, 'output' ) );
 		add_action( 'woocommerce_settings_save_' . self::ID, array( self::class, 'save' ) );
+		add_action( 'woocommerce_after_settings_' . self::ID, array( self::class, 'authorization_form' ) );
 		add_action( 'admin_post_factutronic_authorization', array( self::class, 'declare_authorization' ) );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( FACTUTRONIC_WC_FILE ), array( self::class, 'action_links' ) );
 	}
+
+	/** Id of the IZ860 form, printed after WooCommerce's settings form (forms cannot nest). */
+	public const AUTHORIZATION_FORM = 'factutronic-authorization';
 
 	public static function url(): string {
 		return admin_url( 'admin.php?page=wc-settings&tab=' . self::ID );
@@ -41,6 +45,21 @@ final class SettingsPage {
 	public static function action_links( array $links ): array {
 		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'factutronic-for-woocommerce' ) . '</a>' );
 		return $links;
+	}
+
+	/** The name of a Factutronic territory, for people. */
+	public static function territory_label( string $territory ): string {
+		$labels = array(
+			'comun'    => __( 'Common territory', 'factutronic-for-woocommerce' ),
+			'canarias' => __( 'Canary Islands', 'factutronic-for-woocommerce' ),
+			'ceuta'    => __( 'Ceuta', 'factutronic-for-woocommerce' ),
+			'melilla'  => __( 'Melilla', 'factutronic-for-woocommerce' ),
+			'alava'    => __( 'Álava', 'factutronic-for-woocommerce' ),
+			'bizkaia'  => __( 'Bizkaia', 'factutronic-for-woocommerce' ),
+			'gipuzkoa' => __( 'Gipuzkoa', 'factutronic-for-woocommerce' ),
+			'navarra'  => __( 'Navarre', 'factutronic-for-woocommerce' ),
+		);
+		return $labels[ $territory ] ?? $territory;
 	}
 
 	public static function tab( array $tabs ): array {
@@ -247,7 +266,7 @@ final class SettingsPage {
 			echo '</p></div>';
 			return;
 		}
-		printf( '<strong>%s</strong> (%s) · %s', esc_html( $issuer['name'] ?? '' ), esc_html( $issuer['nif'] ?? '' ), esc_html( $issuer['territory'] ?? '' ) );
+		printf( '<strong>%s</strong> (%s) · %s', esc_html( $issuer['name'] ?? '' ), esc_html( $issuer['nif'] ?? '' ), esc_html( self::territory_label( (string) ( $issuer['territory'] ?? '' ) ) ) );
 		$auth = $issuer['authorization']['verifactu'] ?? 'unknown';
 		echo '</p>';
 		if ( ! in_array( $issuer['territory'] ?? '', array( 'alava', 'gipuzkoa', 'bizkaia' ), true ) && 'authorized' !== $auth ) {
@@ -277,10 +296,19 @@ final class SettingsPage {
 		if ( ! empty( $guide['url'] ) ) {
 			echo '<p><a class="button" target="_blank" rel="noopener" href="' . esc_url( $guide['url'] ) . '">' . esc_html__( 'Open the AEAT website', 'factutronic-for-woocommerce' ) . '</a></p>';
 		}
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="factutronic_authorization">';
-		wp_nonce_field( 'factutronic_authorization' );
-		echo '<p><label>' . esc_html__( 'Valid until (optional)', 'factutronic-for-woocommerce' ) . ' <input type="date" name="valid_until"></label> ';
-		echo '<button class="button button-primary">' . esc_html__( 'I have granted it', 'factutronic-for-woocommerce' ) . '</button></p></form>';
+		// The date and the button belong to the form printed after WooCommerce's (see authorization_form()): they
+		// do not go with a normal save, and Enter in a settings field still saves the settings.
+		$form = 'form="' . esc_attr( self::AUTHORIZATION_FORM ) . '"';
+		echo '<p><label>' . esc_html__( 'Valid until (optional)', 'factutronic-for-woocommerce' ) . ' <input type="date" name="valid_until" ' . $form . '></label> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		echo '<button type="submit" class="button button-primary" ' . $form . '>' . esc_html__( 'I have granted it', 'factutronic-for-woocommerce' ) . '</button></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	}
+
+	/** The IZ860 form, empty: its fields are in the issuer box, inside WooCommerce's form, and point here. */
+	public static function authorization_form(): void {
+		echo '<form id="' . esc_attr( self::AUTHORIZATION_FORM ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<input type="hidden" name="action" value="factutronic_authorization">';
+		wp_nonce_field( 'factutronic_authorization', '_wpnonce', false );
+		echo '</form>';
 	}
 
 	public static function declare_authorization(): void {
