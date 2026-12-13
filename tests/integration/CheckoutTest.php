@@ -43,4 +43,29 @@ class CheckoutTest extends FFW_TestCase {
 		Checkout::block_validation( $errors, array( Checkout::BLOCK_FIELD => '12345678A', 'country' => 'ES' ), 'shipping' );
 		$this->assertFalse( $errors->has_errors() );
 	}
+
+	/** The billing fields that the order screen lists under the address (WooCommerce hides those with show false). */
+	private function shown_admin_fields( WC_Order $order ): array {
+		$fields = apply_filters( 'woocommerce_admin_billing_fields', array( 'first_name' => array( 'label' => 'First name', 'show' => false ), 'state' => array( 'label' => 'State', 'show' => false ), 'phone' => array( 'label' => 'Phone' ) ), $order, 'view' );
+		return array_keys( array_filter( $fields, fn( $f ) => ! isset( $f['show'] ) || false !== $f['show'] ) );
+	}
+
+	public function test_the_order_screen_shows_the_tax_id_once(): void {
+		// Classic checkout: in the address, and editable, but not listed again under it.
+		$order = $this->simple_order( array( 'nif' => '12345678Z' ) );
+		$this->assertSame( 1, substr_count( $order->get_formatted_billing_address(), '12345678Z' ) );
+		$fields = apply_filters( 'woocommerce_admin_billing_fields', array(), $order, 'edit' );
+		$this->assertArrayHasKey( 'nif', $fields );
+		$this->assertSame( array( 'phone' ), $this->shown_admin_fields( $order ) );
+
+		// Block checkout: WooCommerce lists its own field; the address already has it.
+		$order = $this->simple_order();
+		$order->update_meta_data( '_wc_billing/' . Checkout::BLOCK_FIELD, 'B98765431' );
+		$order->save();
+		$this->assertSame( 1, substr_count( $order->get_formatted_billing_address(), 'B98765431' ) );
+		// WooCommerce adds the block fields to the order screen only in the admin.
+		$wc_admin = new Automattic\WooCommerce\Blocks\Domain\Services\CheckoutFieldsAdmin( Automattic\WooCommerce\Blocks\Package::container()->get( Automattic\WooCommerce\Blocks\Domain\Services\CheckoutFields::class ) );
+		$wc_admin->init();
+		$this->assertSame( array( 'phone' ), $this->shown_admin_fields( $order ) );
+	}
 }

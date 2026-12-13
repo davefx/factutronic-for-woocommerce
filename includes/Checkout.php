@@ -22,7 +22,7 @@ final class Checkout {
 		add_action( 'woocommerce_after_checkout_validation', array( self::class, 'classic_validation' ), 10, 2 );
 		add_action( 'woocommerce_init', array( self::class, 'block_field' ) );
 		add_action( 'woocommerce_blocks_validate_location_address_fields', array( self::class, 'block_validation' ), 10, 3 );
-		add_filter( 'woocommerce_admin_billing_fields', array( self::class, 'admin_field' ) );
+		add_filter( 'woocommerce_admin_billing_fields', array( self::class, 'admin_field' ), 20 );
 		add_filter( 'woocommerce_order_formatted_billing_address', array( self::class, 'formatted_address' ), 10, 2 );
 	}
 
@@ -107,8 +107,17 @@ final class Checkout {
 		return $id;
 	}
 
+	/**
+	 * The tax ID in the order screen: editable, but not listed under the billing address, which already shows it
+	 * (see formatted_address()). The block checkout's field, which WooCommerce adds itself, is hidden there too.
+	 */
 	public static function admin_field( array $fields ): array {
-		$fields['nif'] = array( 'label' => self::label(), 'show' => true );
+		$fields['nif'] = array( 'label' => self::label(), 'show' => false );
+		foreach ( $fields as $key => $field ) {
+			if ( '_wc_billing/' . self::BLOCK_FIELD === ( $field['id'] ?? '' ) ) {
+				$fields[ $key ]['show'] = false;
+			}
+		}
 		return $fields;
 	}
 
