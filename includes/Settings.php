@@ -46,8 +46,9 @@ final class Settings {
 	}
 
 	/**
-	 * Up to which total (tax included) a customer without tax ID gets a simplified invoice: 400 € in general, 3,000 €
-	 * for the activities of art. 4.1.b RD 1619/2012 (retail sales among them).
+	 * Up to which total (tax included) a customer without tax ID gets a simplified invoice: 400 € in general (art. 4.1.a
+	 * RD 1619/2012), 3,000 € for the activities of art. 4.2 (retail sales among them). 3,000 € by default: most shops
+	 * sell retail.
 	 */
 	public static function simplified_limit(): float {
 		return '400' === (string) get_option( 'factutronic_simplified_limit', '3000' ) ? 400.0 : 3000.0;

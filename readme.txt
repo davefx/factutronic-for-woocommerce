@@ -16,7 +16,7 @@ Factutronic for WooCommerce connects your store with [Factutronic](https://factu
 
 When an order is paid (or completed, as you choose), the plugin sends it to Factutronic, which numbers the invoice, chains its billing record, sends it to the AEAT on your behalf and returns the PDF with its QR code. Issuers in Álava and Gipuzkoa get TicketBAI instead, automatically.
 
-* **Simplified or full invoice, automatically.** Customers without a tax ID get a simplified invoice up to 400 € or 3,000 € (retail and the other activities of art. 4.1.b of RD 1619/2012); with a tax ID (NIF), a full invoice. The checkout asks for the tax ID when the order is over the limit. Works with the classic and the block checkout.
+* **Simplified or full invoice, automatically.** Customers without a tax ID get a simplified invoice up to 3,000 € (retail and the other activities of art. 4.2 of RD 1619/2012, the default) or 400 € (any other activity); with a tax ID (NIF), a full invoice. The checkout asks for the tax ID when the order is over the limit. Works with the classic and the block checkout.
 * **Taxes from WooCommerce.** Each line goes with the VAT rate WooCommerce applied (IGIC in the Canary Islands, IPSI in Ceuta and Melilla), including the equivalence surcharge. Exports and intra-Community sales are recognised; for other untaxed lines you set the exemption once.
 * **Refunds become rectificative invoices** (R5 for simplified invoices, R1 for full ones), or open a review in Factutronic if you prefer to decide there.
 * **The PDF reaches your customer**: by email as soon as it is ready, and in My Account.
@@ -66,7 +66,7 @@ No. Factutronic sends your records to the AEAT as your representative: you autho
 
 = Which limit for simplified invoices should I choose? =
 
-400 € in general. 3,000 € if your activity is one of those listed in art. 4.1.b of RD 1619/2012, such as retail sales to consumers. The plugin trusts your choice: Factutronic only checks that no simplified invoice exceeds 3,000 €.
+The general limit is 400 €; it goes up to 3,000 € for the activities listed in art. 4.2 of RD 1619/2012, such as retail sales to consumers. The plugin starts at 3,000 €, because most shops sell retail. If yours does not (for example, it sells services or to other businesses), choose 400 € in the settings. The plugin trusts your choice: Factutronic only checks that no simplified invoice exceeds 3,000 €.
 
 = What happens with an order without tax? =
 

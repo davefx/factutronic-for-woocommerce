@@ -1,6 +1,7 @@
 <?php
 use Factutronic\WooCommerce\Admin\OrderBox;
 use Factutronic\WooCommerce\Admin\SettingsPage;
+use Factutronic\WooCommerce\Settings;
 
 class AdminTest extends FFW_TestCase {
 
@@ -35,6 +36,18 @@ class AdminTest extends FFW_TestCase {
 		ob_start();
 		SettingsPage::output();
 		return ob_get_clean();
+	}
+
+	public function test_the_simplified_limit_defaults_to_retail(): void {
+		// 3,000 € for retail and the other operations of art. 4.2 RD 1619/2012 (the usual shop), 400 € otherwise
+		// (art. 4.1.a). The field and the code agree on the default, and the field cites the right article.
+		update_option( 'factutronic_api_key', '' );
+		$field = array_column( SettingsPage::fields(), null, 'id' )['factutronic_simplified_limit'];
+		delete_option( 'factutronic_simplified_limit' );
+		$this->assertSame( (float) $field['default'], Settings::simplified_limit() );
+		$this->assertSame( '3000', $field['default'] );
+		$this->assertStringContainsString( 'art. 4.2 RD 1619/2012', $field['options']['3000'] );
+		$this->assertStringNotContainsString( '4.1.b', $field['options']['3000'] );
 	}
 
 	public function test_the_settings_tab_has_no_form_of_its_own(): void {

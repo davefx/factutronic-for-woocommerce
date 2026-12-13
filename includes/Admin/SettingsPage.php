@@ -132,7 +132,7 @@ final class SettingsPage {
 				'type'    => 'select',
 				'default' => '3000',
 				'options' => array(
-					'3000' => __( '3,000 € (retail and the other activities of art. 4.1.b RD 1619/2012)', 'factutronic-for-woocommerce' ),
+					'3000' => __( '3,000 € (retail and the other activities of art. 4.2 RD 1619/2012)', 'factutronic-for-woocommerce' ),
 					'400'  => __( '400 € (any other activity)', 'factutronic-for-woocommerce' ),
 				),
 				'desc'    => __( 'Customers without tax ID get a simplified invoice up to this total, tax included. Above it, the invoice needs their data.', 'factutronic-for-woocommerce' ),
