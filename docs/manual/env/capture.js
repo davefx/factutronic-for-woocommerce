@@ -5,6 +5,7 @@
  *
  *   node docs/manual/env/capture.js            # every shot, both languages
  *   node docs/manual/env/capture.js order-     # only shots whose name contains "order-"
+ *   node docs/manual/env/capture.js settings-connection -billing   # several filters: shots matching any
  *   FFW_MANUAL_LANG=es node docs/manual/env/capture.js   # only one language
  *
  * Each shot is one entry of SHOTS: where to go, what to do there, and what to capture. The file name is the
@@ -21,7 +22,8 @@ const { chromium } = require(path.join(__dirname, 'node_modules/@playwright/test
 const BASE = process.env.WP_URL || 'http://localhost:8957/';
 const ENV_DIR = __dirname;
 const OUT = path.join(__dirname, '..', 'images');
-const only = process.argv[2] || '';
+const only = process.argv.slice(2);
+const wanted = (name) => !only.length || only.some((f) => name.includes(f));
 
 function wp(cmd) {
   return execSync(`npx -y @wordpress/env run cli wp ${cmd}`, { cwd: ENV_DIR, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
@@ -80,22 +82,15 @@ const SHOTS = [
     clip: (page, t) => clipBetween(page, 'h2:has-text("' + t.invoices + '")', 'p.submit', { toBottom: true }),
   },
   {
-    // After "I have granted it", with an end date. In 1.0.0 that button's form is nested inside WooCommerce's
-    // settings form, so a click submits the settings instead: post what the button should send to the plugin's
-    // own handler (admin-post.php, action factutronic_authorization) with its nonce.
+    // After "I have granted it", with an end date: the real button, which comes back to the settings.
     name: 'settings-declared',
     url: 'wp-admin/admin.php?page=wc-settings&tab=factutronic',
     prepare: async (page) => {
-      const nonce = await page.evaluate(() => {
-        const inputs = [...document.querySelectorAll('input')];
-        const at = inputs.findIndex((i) => i.name === 'action' && i.value === 'factutronic_authorization');
-        return inputs.slice(at).find((i) => i.name === '_wpnonce').value;
-      });
-      await page.request.post(BASE + 'wp-admin/admin-post.php', {
-        form: { action: 'factutronic_authorization', _wpnonce: nonce, valid_until: '2031-12-01' },
-        maxRedirects: 0,
-      });
-      await page.goto(BASE + 'wp-admin/admin.php?page=wc-settings&tab=factutronic', { waitUntil: 'networkidle' });
+      await page.fill('#mainform .notice.inline input[name="valid_until"]', '2031-12-01');
+      await Promise.all([
+        page.waitForURL(/tab=factutronic/, { waitUntil: 'networkidle' }),
+        page.locator('#mainform .notice.inline button[form="factutronic-authorization"]').click(),
+      ]);
       await page.addStyleTag({ content: HIDE_NOISE });
     },
     locator: '#mainform .notice.inline',
@@ -234,6 +229,7 @@ async function pdfShot(page, shot, file) {
 
 (async () => {
   const browser = await chromium.launch();
+  const written = [];
 
   for (const [lang, t] of Object.entries(LANGS).filter(([l]) => !process.env.FFW_MANUAL_LANG || l === process.env.FFW_MANUAL_LANG)) {
     // The site language first: the seed writes order notes, which are stored in the language active when they
@@ -248,8 +244,9 @@ async function pdfShot(page, shot, file) {
     const page = await context.newPage();
     await login(page, 'admin', 'password', /wp-admin/);
 
-    for (const shot of SHOTS.filter((s) => s.name.includes(only))) {
+    for (const shot of SHOTS.filter((s) => wanted(s.name))) {
       const file = path.join(OUT, lang, `${shot.name}.png`);
+      written.push(file);
       if (shot.before) shot.before(lang);
 
       if (shot.pdf) {
@@ -302,10 +299,11 @@ async function pdfShot(page, shot, file) {
 
   await browser.close();
 
-  // At most 1600 px wide, then shrunk losslessly.
-  const images = path.join(OUT, '*', '*.png');
-  execSync(`mogrify -resize '1600x>' ${images}`);
-  execSync(`optipng -quiet -o2 ${images}`);
+  // At most 1600 px wide, then shrunk losslessly: only the images of this run, so the others stay as they were.
+  if (written.length) {
+    execFileSync('mogrify', ['-resize', '1600x>', ...written]);
+    execFileSync('optipng', ['-quiet', '-o2', ...written]);
+  }
 })().catch((err) => {
   console.error(err);
   process.exit(1);

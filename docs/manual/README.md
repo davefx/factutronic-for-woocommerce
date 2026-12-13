@@ -49,6 +49,7 @@ cd -
 #    wide and shrunk losslessly.
 node docs/manual/env/capture.js
 #    or only some:  node docs/manual/env/capture.js order-
+#    (several filters: a shot is taken if its name contains any of them)
 
 # 4. When done, stop everything: nothing is left running.
 (cd docs/manual/env && npx @wordpress/env stop)
@@ -74,11 +75,9 @@ How it works:
   customer email to a page, since wp-env sends no mail. Every person, company and tax ID in it is fictional.
 - `env/capture.js` sets the site and admin language, seeds, logs in and walks through `SHOTS`. Each entry is a
   page, an optional preparation and what to capture; entries with `pdf` download the invoice PDF from the order
-  and render its first page. The file name is the entry's name: `images/<lang>/<name>.png`. In 1.0.0 the form of
-  "I have granted it" is nested inside WooCommerce's settings form, so clicking it saves the settings instead;
-  `settings-declared` posts what the button should send to the plugin's handler. Click the button again once that
-  is fixed. `email-settings` stops at the Bcc row because WooCommerce's email preview, below it, shows an error
-  for this email in 1.0.0.
+  and render its first page. The file name is the entry's name: `images/<lang>/<name>.png`. `settings-declared`
+  fills in the date and clicks the real "I have granted it" button. `email-settings` stops at the Bcc row because
+  WooCommerce's email preview, below it, shows an error for this email (still in 1.0.1).
 
 ## Writing rules
 

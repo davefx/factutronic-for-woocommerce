@@ -1,6 +1,6 @@
 ---
 title: "Factutronic for WooCommerce: the manual"
-plugin_version: 1.0.0
+plugin_version: 1.0.1
 language: en
 translation: es.md
 ---
@@ -21,7 +21,7 @@ In short, once it's set up:
 
 The plugin is free. Factutronic is a paid service: you need an account and an API key.
 
-I wrote this manual for version 1.0.0. The screenshots come from a demo shop, Librería El Tintero, a bookshop and stationer in Valencia that sells books, fountain pens and notebooks, and runs a calligraphy workshop. Its customers and their tax IDs are made up. The invoices in the screenshots are real, though: they were issued by a Factutronic running on a test machine, which never sends anything to the AEAT. That is why all of them are still “Waiting for the tax agency”.
+I wrote this manual for version 1.0.1. The screenshots come from a demo shop, Librería El Tintero, a bookshop and stationer in Valencia that sells books, fountain pens and notebooks, and runs a calligraphy workshop. Its customers and their tax IDs are made up. The invoices in the screenshots are real, though: they were issued by a Factutronic running on a test machine, which never sends anything to the AEAT. That is why all of them are still “Waiting for the tax agency”.
 
 ## Contents
 
@@ -48,7 +48,9 @@ You need WordPress 6.4 or later, PHP 8.0 or later and WooCommerce 8.9 or later. 
 
 You also need a Factutronic account (see the next section).
 
-To install it, go to **Plugins → Add New Plugin** in your WordPress admin, search for “Factutronic for WooCommerce”, click **Install Now** and then **Activate**. If WooCommerce isn't active, WordPress will ask you to activate it first.
+The plugin comes as a zip file, `factutronic-for-woocommerce.zip`. To install it, go to **Plugins → Add New Plugin** in your WordPress admin, click **Upload Plugin** at the top, choose the zip file, click **Install Now** and then **Activate Plugin**. Don't unzip it first: WordPress wants the zip as it is. If WooCommerce isn't active, WordPress will ask you to activate it first.
+
+The plugin will soon be in the WordPress.org plugin directory, and then you'll be able to search for it by name in **Plugins → Add New Plugin** and get its updates like any other plugin.
 
 Until the plugin is set up, the plugins screen and the orders list remind you that no invoices are being issued yet. **Set it up** takes you to the settings.
 
@@ -78,7 +80,7 @@ The first time, paste your **API key** and click **Save changes**. Until the key
 
 Once the key is saved, those boxes become lists with your issuers and your series. Choose the **Issuer**, the **Invoice series** (only ordinary series are listed) and the **Rectificative series** (only rectificative ones), and save again.
 
-At the top, a box sums up the issuer the shop invoices as: its name, its NIF and its territory (`comun` is the common territory). If the issuer still has to authorize Factutronic at the AEAT, the box also shows how; that is the next section. If the shop can't get instant notices from Factutronic, the box says so too (see [Status updates](#status-updates-webhooks-and-the-15-minute-check)).
+At the top, a box sums up the issuer the shop invoices as: its name, its NIF and its territory (for example, “Common territory”). If the issuer still has to authorize Factutronic at the AEAT, the box also shows how; that is the next section. If the shop can't get instant notices from Factutronic, the box says so too (see [Status updates](#status-updates-webhooks-and-the-15-minute-check)).
 
 ![The Connection section with the API key saved: the issuer's box with the IZ860 guide, and the issuer and series as lists](images/en/settings-connection.png)
 
@@ -95,7 +97,7 @@ The second section decides how each order is invoiced.
 | Setting | Options | What it does |
 | --- | --- | --- |
 | Issue the invoice | When the order is paid (default); When the order is completed; Only by hand, from the order | When the plugin issues the invoice. See [When an invoice is issued](#when-an-invoice-is-issued). |
-| Simplified invoices up to | 3,000 € (retail and the other activities of art. 4.1.b RD 1619/2012), the default; 400 € (any other activity) | The highest total, tax included, for which a customer without a tax ID gets a simplified invoice. See [Simplified or full invoice](#simplified-or-full-invoice). |
+| Simplified invoices up to | 3,000 € (retail and the other activities of art. 4.2 RD 1619/2012), the default; 400 € (any other activity) | The highest total, tax included, for which a customer without a tax ID gets a simplified invoice. See [Simplified or full invoice](#simplified-or-full-invoice). |
 | Tax ID above the limit | On (default) or off | Makes the tax ID field compulsory at checkout when the order is over that limit. |
 | Untaxed lines in Spain | Do not invoice (the order is flagged), the default; E1: exempt by art. 20 LIVA; E6: exempt for other reasons; N1: not subject (arts. 7 and 14 LIVA) | What a line without tax means when the sale is in Spain. See [Untaxed lines in Spain](#untaxed-lines-in-spain-exemptions). |
 | Exemption reason | Free text | The legal reason printed on the invoice next to those lines, for example “Exempt under art. 20.Uno.9 LIVA”. It's required when you choose E1, E6 or N1. |
@@ -111,7 +113,7 @@ Factutronic sends your VERI\*FACTU records to the AEAT as your representative. F
 
 Until Factutronic knows you've done it, the issuer's box in the settings explains how, step by step, with the NIF you have to name as representative. The steps come from Factutronic, in Spanish, since that is the language of the AEAT's website. In short: go to the AEAT's “Registro de apoderamientos”, choose to grant an authorization for specific procedures, name Factutronic's NIF, choose procedure IZ860 and a validity of up to five years, and confirm. **Open the AEAT website** takes you to the right page.
 
-Then come back to the settings and tell Factutronic. **Valid until (optional)** is the last day of the authorization's validity, the date you chose at the AEAT. Write it down here and Factutronic will warn you before it expires. Then click **I have granted it**.
+Then come back to the settings and tell Factutronic. **Valid until (optional)** is the last day of the authorization's validity, the date you chose at the AEAT. Write it down here and Factutronic will warn you before it expires. Then click **I have granted it**. The button only tells Factutronic: it doesn't save any other change you've made in the settings, so save those first with **Save changes**.
 
 ![The issuer's box after “I have granted it”: “Authorization IZ860 declared: it is confirmed when the AEAT accepts the first invoice”](images/en/settings-declared.png)
 
@@ -143,7 +145,7 @@ The field is optional, with two exceptions that stop the order until they're fix
 
 ![The classic checkout stops an order of 3.450 € without a tax ID: “Orders over 3.000,00 € need your tax ID (NIF) for the invoice.”](images/en/checkout-nif-required.png)
 
-In the order screen, the tax ID appears in the billing address, under the name (or the company), and again further down as a field of its own. You can change it by editing the billing address with the pencil icon: the field is there too. That's useful when a customer asks for a full invoice after paying, as long as the invoice hasn't been issued yet.
+In the order screen, the tax ID appears in the billing address, under the name (or the company). You can change it by editing the billing address with the pencil icon: the field is there too. That's useful when a customer asks for a full invoice after paying, as long as the invoice hasn't been issued yet.
 
 ![The billing address of an order with the customer's tax ID under it](images/en/order-full-billing.png)
 
@@ -176,7 +178,7 @@ Spanish law allows a simplified invoice (the old “ticket”) when the total is
 
 The last row only happens if you turn off **Tax ID above the limit**: with it on (the default), the checkout doesn't let an order over the limit through without a tax ID.
 
-The limit is the setting **Simplified invoices up to**. The general limit is 400 €. It goes up to 3,000 € for the activities listed in article 4.1.b of the Invoicing Regulation (RD 1619/2012), retail sales to consumers among them. The plugin goes by your choice; Factutronic only checks that no simplified invoice is over 3,000 €. If you aren't sure which one applies to your business, ask your tax advisor. The demo bookshop sells retail, so it uses 3,000 €.
+The limit is the setting **Simplified invoices up to**. The general limit is 400 € (article 4.1 of the Invoicing Regulation, RD 1619/2012). It goes up to 3,000 € for the activities listed in its article 4.2, retail sales to consumers among them. The plugin starts at 3,000 €, since most shops sell retail; if yours sells services, or sells to other businesses, choose 400 €. The plugin goes by your choice; Factutronic only checks that no simplified invoice is over 3,000 €. If you aren't sure which one applies to your business, ask your tax advisor. The demo bookshop sells retail, so it uses 3,000 €.
 
 Who the customer is also depends on the tax ID and the billing country:
 
@@ -285,7 +287,7 @@ A full invoice looks the same in the box, with type F1:
 In the **Order actions** box, on the right, the plugin adds an action:
 
 - **Issue Factutronic invoice**, while the order doesn't have its invoice: to issue it by hand (with “Only by hand, from the order”), or again after fixing an error. Choose it and click the arrow button next to it, or **Update**.
-- **Refresh Factutronic invoice status**, once it has one: asks Factutronic for the latest status of the invoice and of the order's rectificatives. You rarely need it, since the plugin keeps it up to date on its own (see [Status updates](#status-updates-webhooks-and-the-15-minute-check)).
+- **Refresh Factutronic invoice status**, once it has one: asks Factutronic for the latest status of the invoice and of the order's rectificatives, and tries again the rectificatives of the refunds that failed (see [Refunds and rectificative invoices](#refunds-and-rectificative-invoices)). For the status alone you rarely need it, since the plugin keeps it up to date on its own (see [Status updates](#status-updates-webhooks-and-the-15-minute-check)).
 
 ![The Order actions box with “Issue Factutronic invoice” selected](images/en/order-error-actions.png)
 
@@ -331,7 +333,7 @@ Each rectificative also leaves a note in the order (“Factutronic: rectificativ
 
 Things that stop a rectificative:
 
-- **No rectificative series.** The refund is made, but the box says “Refund without rectificative: There is no rectificative series in the settings.”.
+- **No rectificative series.** The refund is made, but the box says “Refund without rectificative: There is no rectificative series in the settings.”, followed by “Fix it and use the order action "Refresh Factutronic invoice status": it also retries the rectificative.”. Choose a rectificative series in the settings and then do just that: the refund gets its rectificative, and the box shows it under the original invoice.
 - **The order has no invoice yet.** Nothing is rectified: there's nothing to rectify. When you later issue the order's invoice with **Issue Factutronic invoice**, its refunds are processed straight after.
 
 ## What your customer gets: email and My Account
@@ -387,7 +389,7 @@ The order's notes say the same, with the reason the connection failed:
 
 Fix what the message says (here, choose E1 in **Untaxed lines in Spain** and write the reason) and then, in the order, choose **Issue Factutronic invoice** in **Order actions** and click the arrow. Errors from Factutronic come with a code in brackets, and with the fields that failed, which helps if you need to ask its support.
 
-A refund's rectificative behaves the same way: it's retried on its own if Factutronic can't be reached, and otherwise the box says “Refund without rectificative: ” followed by the reason.
+A refund's rectificative behaves the same way: it's retried on its own if Factutronic can't be reached, and otherwise the box says “Refund without rectificative: ” followed by the reason. Since the order already has its invoice, the action to try again is **Refresh Factutronic invoice status**: it issues the rectificatives that failed, and leaves alone the ones still waiting for an automatic retry and those with a review open.
 
 ## FAQ and troubleshooting
 
@@ -401,7 +403,7 @@ Not in the plugin, nor in Factutronic. You only use it once, at the AEAT, to gra
 Yes: use an API key that starts with `ft_test_`. Its invoices are numbered and have their PDF, but they're never sent to the tax agency. When you go live, change the key in the settings.
 
 **Which limit for simplified invoices should I choose?**
-400 € in general; 3,000 € if your activity is one of those listed in art. 4.1.b of RD 1619/2012, such as retail sales to consumers. When in doubt, ask your tax advisor.
+400 € in general; 3,000 € if your activity is one of those listed in art. 4.2 of RD 1619/2012, such as retail sales to consumers. The plugin starts at 3,000 €, so change it to 400 € if your activity isn't on that list. When in doubt, ask your tax advisor.
 
 **A customer wants a full invoice and only gave their tax ID after paying.**
 If the invoice hasn't been issued yet, add the tax ID to the order's billing address and issue it. If it has, the simplified invoice stays as it is; the law allows replacing it with a full one, but the plugin doesn't do that: ask Factutronic.

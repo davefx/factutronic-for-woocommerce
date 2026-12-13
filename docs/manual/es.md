@@ -1,6 +1,6 @@
 ---
 title: "Factutronic para WooCommerce: el manual"
-plugin_version: 1.0.0
+plugin_version: 1.0.1
 language: es
 translation: en.md
 ---
@@ -21,7 +21,7 @@ En resumen, una vez configurado:
 
 El plugin es gratuito. Factutronic es un servicio de pago: necesitas una cuenta y una clave de API.
 
-He escrito este manual para la versión 1.0.0. Las capturas salen de una tienda de ejemplo, la Librería El Tintero, una librería y papelería de Valencia que vende libros, plumas estilográficas y cuadernos, y organiza un taller de caligrafía. Sus clientes y sus NIF son inventados. Las facturas de las capturas, en cambio, son de verdad: las ha emitido un Factutronic que funciona en una máquina de pruebas y que nunca remite nada a la AEAT. Por eso todas siguen «Pendiente de la Administración tributaria».
+He escrito este manual para la versión 1.0.1. Las capturas salen de una tienda de ejemplo, la Librería El Tintero, una librería y papelería de Valencia que vende libros, plumas estilográficas y cuadernos, y organiza un taller de caligrafía. Sus clientes y sus NIF son inventados. Las facturas de las capturas, en cambio, son de verdad: las ha emitido un Factutronic que funciona en una máquina de pruebas y que nunca remite nada a la AEAT. Por eso todas siguen «Pendiente de la Administración tributaria».
 
 ## Índice
 
@@ -48,7 +48,9 @@ Necesitas WordPress 6.4 o posterior, PHP 8.0 o posterior y WooCommerce 8.9 o pos
 
 También necesitas una cuenta de Factutronic (lo verás en la sección siguiente).
 
-Para instalarlo, ve a **Plugins → Añadir nuevo plugin** en el escritorio de WordPress, busca «Factutronic para WooCommerce», pulsa **Instalar ahora** y luego **Activar**. Si WooCommerce no está activo, WordPress te pedirá que lo actives antes.
+El plugin viene en un archivo zip, `factutronic-for-woocommerce.zip`. Para instalarlo, ve a **Plugins → Añadir nuevo plugin** en el escritorio de WordPress, pulsa **Subir plugin** arriba, elige el archivo zip, pulsa **Instalar ahora** y luego **Activar plugin**. No lo descomprimas antes: WordPress lo quiere tal cual. Si WooCommerce no está activo, WordPress te pedirá que lo actives antes.
+
+El plugin estará pronto en el directorio de plugins de WordPress.org, y entonces podrás buscarlo por su nombre en **Plugins → Añadir nuevo plugin** y recibir sus actualizaciones como cualquier otro.
 
 Mientras el plugin no esté configurado, la pantalla de plugins y la lista de pedidos te recuerdan que todavía no se están emitiendo facturas. **Configurarlo** te lleva a los ajustes.
 
@@ -78,7 +80,7 @@ La primera vez, pega tu **Clave de API** y pulsa **Guardar cambios**. Mientras l
 
 En cuanto guardas la clave, esos cuadros se convierten en listas con tus emisores y tus series. Elige el **Emisor**, la **Serie de facturas** (solo aparecen las series ordinarias) y la **Serie rectificativa** (solo las rectificativas), y vuelve a guardar.
 
-Arriba, un recuadro resume el emisor con el que factura la tienda: su nombre, su NIF y su territorio (`comun` es el territorio común). Si el emisor todavía tiene que dar su apoderamiento a Factutronic en la AEAT, el recuadro también te explica cómo; es la sección siguiente. Si la tienda no puede recibir los avisos de Factutronic al instante, el recuadro también lo dice (lo verás en [Cambios de estado](#cambios-de-estado-webhooks-y-la-consulta-cada-15-minutos)).
+Arriba, un recuadro resume el emisor con el que factura la tienda: su nombre, su NIF y su territorio (por ejemplo, «Territorio común»). Si el emisor todavía tiene que dar su apoderamiento a Factutronic en la AEAT, el recuadro también te explica cómo; es la sección siguiente. Si la tienda no puede recibir los avisos de Factutronic al instante, el recuadro también lo dice (lo verás en [Cambios de estado](#cambios-de-estado-webhooks-y-la-consulta-cada-15-minutos)).
 
 ![La sección Conexión con la clave de API guardada: el recuadro del emisor con la guía del IZ860, y el emisor y las series como listas](images/es/settings-connection.png)
 
@@ -95,7 +97,7 @@ La segunda sección decide cómo se factura cada pedido.
 | Ajuste | Opciones | Qué hace |
 | --- | --- | --- |
 | Emitir la factura | Al pagarse el pedido (por defecto); Al completarse el pedido; Solo a mano, desde el pedido | Cuándo emite el plugin la factura. Lo verás en [Cuándo se emite la factura](#cuándo-se-emite-la-factura). |
-| Facturas simplificadas hasta | 3.000 € (venta al por menor y demás actividades del art. 4.1.b del RD 1619/2012), por defecto; 400 € (cualquier otra actividad) | El total más alto, impuestos incluidos, con el que un cliente sin NIF recibe factura simplificada. Lo verás en [Factura simplificada o completa](#factura-simplificada-o-completa). |
+| Facturas simplificadas hasta | 3.000 € (venta al por menor y demás actividades del art. 4.2 del RD 1619/2012), por defecto; 400 € (cualquier otra actividad) | El total más alto, impuestos incluidos, con el que un cliente sin NIF recibe factura simplificada. Lo verás en [Factura simplificada o completa](#factura-simplificada-o-completa). |
 | NIF por encima del límite | Activado (por defecto) o desactivado | Hace obligatorio el campo NIF al finalizar la compra cuando el pedido supera ese límite. |
 | Líneas sin impuesto en España | No facturar (el pedido queda marcado), por defecto; E1: exenta por el art. 20 LIVA; E6: exenta por otras causas; N1: no sujeta (arts. 7 y 14 LIVA) | Qué significa una línea sin impuesto cuando la venta es en España. Lo verás en [Líneas sin impuesto en España](#líneas-sin-impuesto-en-españa-exenciones). |
 | Motivo de la exención | Texto libre | La causa legal que figura en la factura junto a esas líneas, por ejemplo «Exenta por el art. 20.Uno.9 LIVA». Es obligatorio si eliges E1, E6 o N1. |
@@ -111,7 +113,7 @@ Factutronic remite tus registros VERI\*FACTU a la AEAT como representante tuyo. 
 
 Mientras Factutronic no sepa que lo has hecho, el recuadro del emisor en los ajustes te lo explica paso a paso, con el NIF que tienes que indicar como apoderado. En resumen: entra en el «Registro de apoderamientos» de la AEAT, elige el alta de un apoderamiento para trámites concretos, indica el NIF de Factutronic, selecciona el trámite IZ860 y una vigencia de hasta cinco años, y confirma. **Abrir la Sede de la AEAT** te lleva a la página adecuada.
 
-Luego vuelve a los ajustes y avisa a Factutronic. **Válido hasta (opcional)** es el último día de vigencia del apoderamiento, la fecha que elegiste en la AEAT. Si la escribes aquí, Factutronic te avisará antes de que caduque. Después pulsa **Ya lo he otorgado**.
+Luego vuelve a los ajustes y avisa a Factutronic. **Válido hasta (opcional)** es el último día de vigencia del apoderamiento, la fecha que elegiste en la AEAT. Si la escribes aquí, Factutronic te avisará antes de que caduque. Después pulsa **Ya lo he otorgado**. El botón solo avisa a Factutronic: no guarda ningún otro cambio que hayas hecho en los ajustes, así que guárdalos antes con **Guardar cambios**.
 
 ![El recuadro del emisor tras «Ya lo he otorgado»: «Apoderamiento IZ860 declarado: se confirma cuando la AEAT acepte la primera factura»](images/es/settings-declared.png)
 
@@ -143,7 +145,7 @@ El campo es opcional, con dos excepciones que detienen el pedido hasta que se co
 
 ![La página clásica detiene un pedido de 3.450 € sin NIF: «En los pedidos de más de 3.000,00 € necesitamos tu NIF para la factura.»](images/es/checkout-nif-required.png)
 
-En la pantalla del pedido, el NIF aparece en la dirección de facturación, bajo el nombre (o la empresa), y otra vez más abajo como un dato aparte. Puedes cambiarlo editando la dirección de facturación con el icono del lápiz: el campo también está allí. Es útil cuando un cliente pide factura completa después de pagar, siempre que la factura no se haya emitido todavía.
+En la pantalla del pedido, el NIF aparece en la dirección de facturación, bajo el nombre (o la empresa). Puedes cambiarlo editando la dirección de facturación con el icono del lápiz: el campo también está allí. Es útil cuando un cliente pide factura completa después de pagar, siempre que la factura no se haya emitido todavía.
 
 ![La dirección de facturación de un pedido con el NIF del cliente debajo](images/es/order-full-billing.png)
 
@@ -176,7 +178,7 @@ La ley permite una factura simplificada (el antiguo «tique») cuando el total n
 
 La última fila solo se da si desactivas **NIF por encima del límite**: con el ajuste activado (por defecto), la página de finalizar compra no deja pasar un pedido por encima del límite sin NIF.
 
-El límite es el ajuste **Facturas simplificadas hasta**. El límite general es de 400 €. Sube a 3.000 € en las actividades que enumera el artículo 4.1.b del Reglamento de facturación (RD 1619/2012), entre ellas la venta al por menor a consumidores. El plugin se fía de lo que elijas; Factutronic solo comprueba que ninguna simplificada pase de 3.000 €. Si no tienes claro cuál te corresponde, pregúntale a tu asesor. La librería de ejemplo vende al por menor, así que usa 3.000 €.
+El límite es el ajuste **Facturas simplificadas hasta**. El límite general es de 400 € (artículo 4.1 del Reglamento de facturación, RD 1619/2012). Sube a 3.000 € en las actividades que enumera su artículo 4.2, entre ellas la venta al por menor a consumidores. El plugin empieza en 3.000 €, porque la mayoría de las tiendas venden al por menor; si la tuya vende servicios, o vende a otras empresas, elige 400 €. El plugin se fía de lo que elijas; Factutronic solo comprueba que ninguna simplificada pase de 3.000 €. Si no tienes claro cuál te corresponde, pregúntale a tu asesor. La librería de ejemplo vende al por menor, así que usa 3.000 €.
 
 Quién es el cliente depende también del NIF y del país de facturación:
 
@@ -285,7 +287,7 @@ Una factura completa se ve igual en el recuadro, con el tipo F1:
 En la caja **Acciones del pedido**, a la derecha, el plugin añade una acción:
 
 - **Emitir factura con Factutronic**, mientras el pedido no tiene su factura: para emitirla a mano (con «Solo a mano, desde el pedido») o de nuevo después de corregir un error. Elígela y pulsa el botón de la flecha que hay al lado, o **Actualizar**.
-- **Actualizar el estado de la factura en Factutronic**, cuando ya la tiene: le pide a Factutronic el último estado de la factura y de las rectificativas del pedido. Rara vez la necesitarás, porque el plugin lo mantiene al día por su cuenta (lo verás en [Cambios de estado](#cambios-de-estado-webhooks-y-la-consulta-cada-15-minutos)).
+- **Actualizar el estado de la factura en Factutronic**, cuando ya la tiene: le pide a Factutronic el último estado de la factura y de las rectificativas del pedido, y vuelve a intentar las rectificativas de los reembolsos que fallaron (lo verás en [Reembolsos y facturas rectificativas](#reembolsos-y-facturas-rectificativas)). Para el estado, rara vez la necesitarás, porque el plugin lo mantiene al día por su cuenta (lo verás en [Cambios de estado](#cambios-de-estado-webhooks-y-la-consulta-cada-15-minutos)).
 
 ![La caja Acciones del pedido con «Emitir factura con Factutronic» elegida](images/es/order-error-actions.png)
 
@@ -331,7 +333,7 @@ Cada rectificativa deja también una nota en el pedido («Factutronic: factura r
 
 Lo que impide una rectificativa:
 
-- **No hay serie rectificativa.** El reembolso se hace, pero el recuadro dice «Reembolso sin rectificativa: No hay serie rectificativa en los ajustes.».
+- **No hay serie rectificativa.** El reembolso se hace, pero el recuadro dice «Reembolso sin rectificativa: No hay serie rectificativa en los ajustes.», seguido de «Corrígelo y usa la acción del pedido “Actualizar el estado de la factura en Factutronic”: también vuelve a intentar la rectificativa.». Elige una serie rectificativa en los ajustes y haz justo eso: el reembolso tiene su rectificativa, y el recuadro la muestra bajo la factura original.
 - **El pedido todavía no tiene factura.** No se rectifica nada: no hay nada que rectificar. Cuando más adelante emitas la factura del pedido con **Emitir factura con Factutronic**, sus reembolsos se procesan justo después.
 
 ## Lo que recibe tu cliente: correo y Mi cuenta
@@ -387,7 +389,7 @@ Las notas del pedido dicen lo mismo, con el motivo por el que falló la conexió
 
 Corrige lo que dice el mensaje (aquí, elegir E1 en **Líneas sin impuesto en España** y escribir el motivo) y luego, en el pedido, elige **Emitir factura con Factutronic** en **Acciones del pedido** y pulsa la flecha. Los errores de Factutronic llevan un código entre paréntesis, y los campos que han fallado, lo que ayuda si tienes que consultar a su soporte.
 
-La rectificativa de un reembolso se comporta igual: se reintenta sola si no se puede contactar con Factutronic y, si no, el recuadro dice «Reembolso sin rectificativa: » seguido del motivo.
+La rectificativa de un reembolso se comporta igual: se reintenta sola si no se puede contactar con Factutronic y, si no, el recuadro dice «Reembolso sin rectificativa: » seguido del motivo. Como el pedido ya tiene su factura, la acción para volver a intentarlo es **Actualizar el estado de la factura en Factutronic**: emite las rectificativas que fallaron, y deja como están las que esperan un reintento automático y las que tienen una revisión abierta.
 
 ## Preguntas frecuentes y problemas
 
@@ -401,7 +403,7 @@ Ni en el plugin ni en Factutronic. Solo lo usas una vez, en la AEAT, para dar el
 Sí: usa una clave de API que empiece por `ft_test_`. Sus facturas se numeran y tienen su PDF, pero nunca llegan a la Administración tributaria. Cuando empieces de verdad, cambia la clave en los ajustes.
 
 **¿Qué límite de facturas simplificadas elijo?**
-400 € en general; 3.000 € si tu actividad es una de las del art. 4.1.b del RD 1619/2012, como la venta al por menor a consumidores. Si dudas, pregúntale a tu asesor.
+400 € en general; 3.000 € si tu actividad es una de las del art. 4.2 del RD 1619/2012, como la venta al por menor a consumidores. El plugin empieza en 3.000 €, así que cámbialo a 400 € si tu actividad no está en esa lista. Si dudas, pregúntale a tu asesor.
 
 **Un cliente quiere factura completa y me ha dado su NIF después de pagar.**
 Si la factura aún no se ha emitido, añade el NIF a la dirección de facturación del pedido y emítela. Si ya se emitió, la simplificada se queda como está; la ley permite sustituirla por una completa, pero el plugin no lo hace: consúltalo con Factutronic.

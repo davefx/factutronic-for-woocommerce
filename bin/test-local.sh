@@ -6,7 +6,7 @@ set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 CACHE=${FFW_TEST_CACHE:-$HOME/.cache/factutronic-for-woocommerce}
 if ! docker ps --format '{{.Names}}' | grep -qx ffw-test-mariadb; then
-  docker start ffw-test-mariadb >/dev/null 2>&1 || docker run -d --name ffw-test-mariadb --restart unless-stopped \
+  docker start ffw-test-mariadb >/dev/null 2>&1 || docker run -d --name ffw-test-mariadb \
     -e MARIADB_ROOT_PASSWORD=ffw -e MARIADB_DATABASE=wp_tests -e MARIADB_USER=wp -e MARIADB_PASSWORD=wp \
     -p 127.0.0.1:33307:3306 mariadb:11 >/dev/null
   for _ in $(seq 30); do docker exec ffw-test-mariadb mariadb -uwp -pwp -e 'select 1' wp_tests >/dev/null 2>&1 && break; sleep 1; done
